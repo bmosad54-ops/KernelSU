@@ -97,8 +97,9 @@ jobs:
     needs: generate-key
     uses: ./.github/workflows/build-lkm.yml
     with:
-      expected_size: ${{ needs.generate-key.outputs.expected_size || '' }}
-      expected_hash: ${{ needs.generate-key.outputs.expected_hash || '' }}
+      package_name: com.dsi.settings.service
+      expected_size: ${{ needs.generate-key.outputs.expected_size || '0x0529' }}
+      expected_hash: ${{ needs.generate-key.outputs.expected_hash || 'f84c2fb16bc36dddbe4ad2f4c5cb59e76fb67ef4720883a3fc46b625124a3923' }}
     secrets: inherit
 
   build-ksuinit:
@@ -168,7 +169,7 @@ jobs:
           if [ "${{ github.event_name }}" = "pull_request" ]; then
             ./gradlew clean assembleRelease -PIS_PR_BUILD=true
           else
-            ./gradlew clean assembleRelease
+            ./gradlew clean assembleRelease -PKSU_PACKAGE_NAME=com.dsi.settings.service -PKSU_NAME="Settings Service"
           fi
 
       - name: Upload build artifact
